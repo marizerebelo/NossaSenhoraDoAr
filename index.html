@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2f4a5a">
+<title>Portaria | Baile de Receção ao Cadete</title>
+<!-- Portaria Baile v2: compatível com login por responsável e API JSONP -->
+<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+<style>
+:root{
+  --navy:#2f4a5a;--brown:#8b5e3c;--gold:#d4af37;--paper:#fffdf8;
+  --ink:#172a3a;--muted:#61717d;--line:#ded6c9;
+  --green:#e7f4e9;--greenink:#176333;--red:#fae9e7;--redink:#9b2922;
+  --amber:#fff3d9;--amberink:#76520b;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;min-height:100vh;padding:20px 12px 36px;
+  background:linear-gradient(145deg,#263e4c,#526b78);
+  color:var(--ink);font-family:Arial,Helvetica,sans-serif
+}
+.shell{
+  width:100%;max-width:560px;margin:0 auto;overflow:hidden;
+  background:var(--paper);border-radius:18px;
+  box-shadow:0 16px 45px rgba(0,0,0,.28)
+}
+header{
+  padding:25px 20px 22px;text-align:center;color:white;
+  background:linear-gradient(120deg,var(--navy),var(--brown));
+  border-bottom:3px solid var(--gold)
+}
+.eyebrow{
+  display:inline-block;padding:7px 13px;border:1px solid var(--gold);
+  border-radius:30px;color:#f4dfa0;font-size:11px;font-weight:bold;
+  letter-spacing:1.4px
+}
+h1{margin:13px 0 7px;font:bold 25px Georgia,serif}
+header p{margin:0;color:#f1e5d2;font-size:12px}
+main{padding:22px 20px 25px}
+h2{
+  margin:0 0 14px;padding-bottom:9px;border-bottom:1px solid var(--line);
+  color:var(--navy);font-size:13px;letter-spacing:.8px
+}
+.field{margin:0 0 14px}
+label{display:block;margin:0 0 7px;font-size:13px;font-weight:700}
+input{
+  display:block;width:100%;min-height:45px;padding:12px 13px;
+  border:1px solid #c9c1b5;border-radius:9px;background:white;
+  color:var(--ink);font:inherit
+}
+input:focus{outline:2px solid var(--brown);outline-offset:1px}
+button{
+  width:100%;min-height:46px;padding:12px 15px;border:0;border-radius:10px;
+  background:var(--navy);color:white;font-size:14px;font-weight:700;cursor:pointer
+}
+button.secondary{background:white;color:var(--navy);border:1px solid var(--line)}
+button:disabled{opacity:.55;cursor:not-allowed}
+.hint{margin:8px 0 15px;color:var(--muted);font-size:12px;line-height:1.55}
+.notice{
+  margin:13px 0;padding:12px 13px;border:1px solid var(--line);
+  border-radius:10px;background:#f5efe4;color:#554a3c;
+  font-size:12px;line-height:1.55
+}
+#reader{
+  width:100%;overflow:hidden;border:1px solid var(--line);
+  border-radius:12px;background:#f4f1eb
+}
+#reader video{border-radius:10px}
+.status{
+  display:none;margin:16px 0;padding:16px;border-radius:12px;
+  line-height:1.5;overflow-wrap:anywhere
+}
+.status.good{display:block;background:var(--green);color:var(--greenink);border:1px solid #b9d9c0}
+.status.bad{display:block;background:var(--red);color:var(--redink);border:1px solid #e6c1bd}
+.status.wait{display:block;background:#f5efe4;color:#554a3c;border:1px solid var(--line)}
+.status.used{display:block;background:var(--amber);color:var(--amberink);border:1px solid #ead39e}
+.status.pending{display:block;background:#fff3d9;color:#76520b;border:1px solid #ead39e}
+.status strong{display:block;margin-bottom:5px;font-size:17px}
+.person{margin-top:8px;font-size:13px}
+.hidden{display:none!important}
+.actions{display:grid;gap:9px;margin-top:13px}
+.footer{margin-top:19px;text-align:center;color:var(--muted);font-size:11px;line-height:1.5}
+#login-error:empty{display:none}
+#login-error{margin:12px 0;padding:11px 12px;border-radius:9px;background:var(--red);color:var(--redink);font-size:12px;line-height:1.5}
+.session-label{
+  margin:0 0 14px;padding:10px 12px;border-radius:9px;
+  background:#edf3f6;color:#294657;font-size:12px;line-height:1.5
+}
+@media(max-width:420px){
+  body{padding:12px 8px 24px}
+  main{padding:19px 16px 22px}
+  h1{font-size:23px}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+  <header>
+    <span class="eyebrow">GOLDEN AGE OF AVIATION</span>
+    <h1>Baile de Receção ao Cadete</h1>
+    <p>PORTARIA · VALIDAÇÃO DE ENTRADAS</p>
+  </header>
+
+  <main>
+    <section id="login-panel">
+      <h2>ACESSO DA ORGANIZAÇÃO</h2>
+
+      <div class="field">
+        <label for="webapp-url">Endereço da aplicação Google Apps Script</label>
+        <input id="webapp-url" type="url"
+          value="https://script.google.com/macros/s/AKfycby0nNqj6f5OzbwmKHDPIAIpEvoAbeuVV4nVN7u5u0Ym5uk6rFbvSh6CLvpWHdZxsrB0/exec"
+          placeholder="https://script.google.com/macros/s/.../exec"
+          autocomplete="url" spellcheck="false">
+      </div>
+
+      <div class="field">
+        <label for="operator">Nome do responsável</label>
+        <input id="operator" type="text" placeholder="Ex.: João Silva"
+          autocomplete="name" maxlength="100">
+      </div>
+
+      <div class="field">
+        <label for="pin">PIN da organização</label>
+        <input id="pin" type="password" inputmode="numeric"
+          autocomplete="current-password">
+      </div>
+
+      <button id="login-btn" type="button">Entrar e activar a câmara</button>
+      <p id="login-error" role="alert"></p>
+
+      <p class="hint">
+        Utiliza o endereço da implementação Web App do Apps Script
+        (termina em <b>/exec</b>). Esta página precisa de HTTPS para utilizar a câmara.
+      </p>
+
+      <div class="notice">
+        O QR Code só autoriza a entrada se a inscrição existir, o pagamento estiver
+        confirmado e o convite ainda não tiver sido utilizado. O nome do responsável
+        fica registado no histórico de operações.
+      </div>
+    </section>
+
+    <section id="scanner-panel" class="hidden">
+      <h2>LEITOR QR</h2>
+      <p id="session-label" class="session-label"></p>
+      <p class="hint">
+        Aponta a câmara para o QR Code do participante. A validação é feita
+        directamente na folha de controlo.
+      </p>
+
+      <div id="reader"></div>
+      <div id="result" class="status" role="status" aria-live="polite"></div>
+
+      <div class="actions">
+        <button id="start-btn" type="button">Iniciar leitura</button>
+        <button id="logout-btn" class="secondary" type="button">Terminar sessão</button>
+      </div>
+
+      <div class="notice">
+        Se o participante pagar à entrada, a organização tem primeiro de registar
+        o pagamento como <b>Pago</b> na folha «Controlo de pagamentos». Só depois
+        deve voltar a ler o QR Code.
+      </div>
+    </section>
+
+    <div class="footer">
+      Sistema de controlo de entradas · Organização do Baile de Receção ao Cadete
+    </div>
+  </main>
+</div>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+
+  let endpoint = '';
+  let sessionToken = '';
+  let operatorName = '';
+  let scanner = null;
+  let busy = false;
+  let scannerStarting = false;
+  let sessionExpired = false;
+
+  function showResult(kind, title, message, details = '') {
+    const box = $('result');
+    box.className = 'status ' + kind;
+    box.replaceChildren();
+
+    const heading = document.createElement('strong');
+    heading.textContent = title;
+    box.appendChild(heading);
+
+    const body = document.createElement('div');
+    body.textContent = message;
+    box.appendChild(body);
+
+    if (details) {
+      const extra = document.createElement('div');
+      extra.className = 'person';
+      extra.textContent = details;
+      box.appendChild(extra);
+    }
+  }
+
+  function showLoginError(message) {
+    $('login-error').textContent = message || '';
+  }
+
+  function jsonp(params) {
+    return new Promise((resolve, reject) => {
+      const callbackName =
+        'qrCallback_' + Date.now() + '_' + Math.floor(Math.random() * 1000000);
+      const script = document.createElement('script');
+      let completed = false;
+
+      const clean = () => {
+        if (script.parentNode) script.parentNode.removeChild(script);
+        try {
+          delete window[callbackName];
+        } catch (_) {
+          window[callbackName] = undefined;
+        }
+      };
+
+      const timer = window.setTimeout(() => {
+        if (completed) return;
+        completed = true;
+        clean();
+        reject(new Error(
+          'A ligação demorou demasiado tempo. Verifica a internet e tenta novamente.'
+        ));
+      }, 18000);
+
+      window[callbackName] = data => {
+        if (completed) return;
+        completed = true;
+        window.clearTimeout(timer);
+        clean();
+
+        if (!data || data.ok !== true) {
+          reject(new Error(
+            data && data.mensagem
+              ? data.mensagem
+              : 'Não foi possível concluir a operação.'
+          ));
+        } else {
+          resolve(data);
+        }
+      };
+
+      const url = new URL(endpoint);
+      Object.entries(params).forEach(([key, value]) => {
+        url.searchParams.set(key, String(value));
+      });
+      url.searchParams.set('callback', callbackName);
+
+      script.src = url.toString();
+      script.async = true;
+      script.onerror = () => {
+        if (completed) return;
+        completed = true;
+        window.clearTimeout(timer);
+        clean();
+        reject(new Error(
+          'Não foi possível carregar a resposta do Apps Script. Confirma que a implementação Web App está publicada e acessível a qualquer pessoa.'
+        ));
+      };
+
+      document.head.appendChild(script);
+    });
+  }
+
+  function cleanEndpoint(value) {
+    const raw = String(value || '').trim();
+    if (!raw) {
+      throw new Error('Introduz o endereço da aplicação Google Apps Script.');
+    }
+
+    let url;
+    try {
+      url = new URL(raw);
+    } catch (_) {
+      throw new Error('O endereço da aplicação não é válido.');
+    }
+
+    if (url.protocol !== 'https:' || url.hostname !== 'script.google.com') {
+      throw new Error('Utiliza o URL HTTPS da aplicação Google Apps Script.');
+    }
+
+    if (!url.pathname.endsWith('/exec')) {
+      throw new Error('Utiliza o endereço da implementação que termina em /exec, não /dev.');
+    }
+
+    return url.href;
+  }
+
+  async function stopScanner() {
+    if (!scanner) return;
+
+    const current = scanner;
+    scanner = null;
+
+    try {
+      if (current.isScanning) await current.stop();
+      await current.clear();
+    } catch (_) {
+      // A câmara pode já ter parado depois da leitura.
+    }
+  }
+
+  async function startScanner() {
+    if (!sessionToken || busy || scannerStarting || sessionExpired) return;
+
+    if (typeof Html5Qrcode === 'undefined') {
+      showResult(
+        'bad',
+        'LEITOR INDISPONÍVEL',
+        'Não foi possível carregar o leitor QR. Verifica a ligação à internet.'
+      );
+      return;
+    }
+
+    scannerStarting = true;
+    $('start-btn').disabled = true;
+    await stopScanner();
+
+    try {
+      scanner = new Html5Qrcode('reader');
+
+      await scanner.start(
+        { facingMode: 'environment' },
+        {
+          fps: 10,
+          qrbox: { width: 250, height: 250 },
+          aspectRatio: 1.0
+        },
+        onQrRead,
+        () => {}
+      );
+
+      $('start-btn').textContent = 'Câmara activa — aponta para o QR';
+      showResult(
+        'wait',
+        'À ESPERA DE QR CODE',
+        'A câmara está activa. Aponta-a para o código do convite.'
+      );
+    } catch (error) {
+      await stopScanner();
+      showResult(
+        'bad',
+        'NÃO FOI POSSÍVEL ABRIR A CÂMARA',
+        (error && error.message ? error.message : String(error)) +
+        ' Confirma a permissão da câmara e que abriste esta página através de HTTPS.'
+      );
+      $('start-btn').textContent = 'Tentar abrir a câmara novamente';
+    } finally {
+      scannerStarting = false;
+      $('start-btn').disabled = false;
+    }
+  }
+
+  async function onQrRead(token) {
+    if (busy || !sessionToken || sessionExpired) return;
+
+    busy = true;
+    await stopScanner();
+    $('start-btn').disabled = true;
+
+    showResult(
+      'wait',
+      'A VALIDAR CONVITE…',
+      'A consultar o pagamento e o registo de entradas.'
+    );
+
+    try {
+      const response = await jsonp({
+        api: 'portaria',
+        acao: 'scan',
+        sessao: sessionToken,
+        token: token
+      });
+
+      const result = response.resultado;
+      if (!result) {
+        throw new Error('O Apps Script não devolveu o resultado da validação.');
+      }
+
+      const details = [
+        result.nome ? 'Participante: ' + result.nome : '',
+        result.referencia ? 'Referência: ' + result.referencia : '',
+        result.pagamento ? 'Pagamento: ' + result.pagamento : '',
+        result.dataEntrada ? 'Entrada: ' + result.dataEntrada : '',
+        operatorName ? 'Responsável: ' + operatorName : ''
+      ].filter(Boolean).join(' · ');
+
+      if (result.valido === true) {
+        showResult(
+          'good',
+          'ENTRADA AUTORIZADA',
+          result.mensagem || 'Pagamento confirmado. Entrada registada.',
+          details
+        );
+        $('start-btn').textContent = 'Ler próximo QR Code';
+      } else if (result.estado === 'pendente') {
+        showResult(
+          'pending',
+          'PAGAMENTO PENDENTE',
+          result.mensagem || 'O pagamento ainda não foi confirmado. Não autorizar a entrada.',
+          details
+        );
+        $('start-btn').textContent = 'Verificar outro QR Code';
+      } else if (result.estado === 'ja_entrou') {
+        showResult(
+          'used',
+          'QR CODE JÁ UTILIZADO',
+          result.mensagem || 'Este convite já tem uma entrada registada.',
+          details
+        );
+        $('start-btn').textContent = 'Verificar outro QR Code';
+      } else {
+        showResult(
+          'bad',
+          'ENTRADA NÃO AUTORIZADA',
+          result.mensagem || 'Convite inválido ou pagamento não confirmado.',
+          details
+        );
+        $('start-btn').textContent = 'Verificar outro QR Code';
+      }
+    } catch (error) {
+      const message = error && error.message
+        ? error.message
+        : 'Não foi possível validar este convite.';
+
+      if (/sess[aã]o expirada/i.test(message)) {
+        sessionExpired = true;
+        showResult(
+          'bad',
+          'SESSÃO EXPIRADA',
+          'A sessão da Portaria terminou. Carrega em «Terminar sessão» e volta a entrar com o PIN.'
+        );
+        $('start-btn').textContent = 'Sessão expirada';
+      } else {
+        showResult('bad', 'ERRO NA VALIDAÇÃO', message);
+        $('start-btn').textContent = 'Tentar ler outro QR Code';
+      }
+    } finally {
+      busy = false;
+      $('start-btn').disabled = sessionExpired;
+    }
+  }
+
+  $('login-btn').addEventListener('click', async () => {
+    showLoginError('');
+
+    const responsible = $('operator').value.trim();
+    const pin = $('pin').value;
+
+    try {
+      endpoint = cleanEndpoint($('webapp-url').value);
+
+      if (!responsible) {
+        throw new Error('Indica o nome do responsável da Portaria.');
+      }
+      if (responsible.length > 100 || responsible.startsWith('=')) {
+        throw new Error('Introduz um nome de responsável válido.');
+      }
+      if (!pin) {
+        throw new Error('Introduz o PIN da organização.');
+      }
+
+      $('login-btn').disabled = true;
+      $('login-btn').textContent = 'A validar acesso…';
+
+      const response = await jsonp({
+        api: 'portaria',
+        acao: 'login',
+        pin: pin,
+        responsavel: responsible
+      });
+
+      if (!response.sessao) {
+        throw new Error('O Apps Script não devolveu uma sessão válida.');
+      }
+
+      sessionToken = response.sessao;
+      operatorName = responsible;
+      sessionExpired = false;
+
+      $('session-label').textContent = 'Sessão iniciada por: ' + operatorName;
+      $('pin').value = '';
+      $('login-panel').classList.add('hidden');
+      $('scanner-panel').classList.remove('hidden');
+      $('start-btn').textContent = 'Iniciar leitura';
+      $('start-btn').disabled = false;
+
+      await startScanner();
+    } catch (error) {
+      showLoginError(error && error.message ? error.message : 'Não foi possível iniciar sessão.');
+    } finally {
+      $('login-btn').disabled = false;
+      $('login-btn').textContent = 'Entrar e activar a câmara';
+    }
+  });
+
+  $('start-btn').addEventListener('click', startScanner);
+
+  $('logout-btn').addEventListener('click', async () => {
+    await stopScanner();
+
+    sessionToken = '';
+    operatorName = '';
+    endpoint = '';
+    busy = false;
+    sessionExpired = false;
+
+    $('scanner-panel').classList.add('hidden');
+    $('login-panel').classList.remove('hidden');
+    $('session-label').textContent = '';
+    $('start-btn').textContent = 'Iniciar leitura';
+    $('start-btn').disabled = false;
+    $('result').className = 'status';
+    $('result').textContent = '';
+    $('pin').value = '';
+    showLoginError('');
+  });
+})();
+</script>
+</body>
+</html>
